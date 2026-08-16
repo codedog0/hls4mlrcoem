@@ -3,6 +3,8 @@ _version.py
 __pycache__
 build/
 dist/
+hls4ml_approx_project/
+testc/
 sdist/
 *.egg-info/
 vivado_prj

@@ -13,7 +13,6 @@ A package for machine learning inference in FPGAs. We create firmware implementa
 
 hls4ml is designed for ultra-low-latency inference on FPGAs. While it has strong roots in high-energy physics applications (e.g., L1 trigger systems at the CERN Large Hadron Collider), it has also been adopted across diverse scientific and industrial domains. Example use cases include control systems for quantum computing, feedback loops in nuclear fusion, low-power environmental monitoring on satellites, and biomedical signal processing (e.g., arrhythmia classification).
 
-
 If you have any questions, comments, or ideas regarding hls4ml or just want to show us how you use hls4ml, don't hesitate to reach us through the [discussions](https://github.com/fastmachinelearning/hls4ml/discussions) tab.
 
 # Documentation & Tutorial
@@ -25,6 +24,7 @@ For introductory material on FPGAs, HLS and ML inferences using hls4ml, check ou
 Detailed tutorials on how to use `hls4ml`'s various functionalities can be found [here](https://github.com/hls-fpga-machine-learning/hls4ml-tutorial).
 
 # Installation
+
 ```bash
 pip install hls4ml
 ```
@@ -36,7 +36,9 @@ pip install hls4ml[profiling]
 ```
 
 # Getting Started
+
 ### Creating an HLS project
+
 ```Python
 import hls4ml
 
@@ -55,6 +57,7 @@ hls4ml.utils.fetch_example_list()
 ```
 
 ### Building a project.
+
 We will build the project using Xilinx Vivado HLS, which can be downloaded and installed from [here](https://www.xilinx.com/products/design-tools/vivado/integration/esl-design.html). Alongside Vivado HLS, hls4ml also supports Vitis HLS, Intel HLS, Catapult HLS and has some experimental support dor Intel oneAPI. The target back-end can be changed using the argument backend when building the model.
 
 ```Python
@@ -71,7 +74,9 @@ hls4ml.report.read_vivado_report('my-hls-test')
 List of frequently asked questions and common HLS synthesis can be found [here](https://fastmachinelearning.org/hls4ml/intro/faq.html)
 
 # Citation
+
 If you use this software in a publication, please cite the software
+
 ```bibtex
 @software{fastml_hls4ml,
   author       = {{FastML Team}},
@@ -83,7 +88,9 @@ If you use this software in a publication, please cite the software
   url          = {https://github.com/fastmachinelearning/hls4ml}
 }
 ```
+
 the first publication:
+
 ```bibtex
 @article{Duarte:2018ite,
     author = "Duarte, Javier and others",
@@ -100,7 +107,9 @@ the first publication:
     year = "2018"
 }
 ```
+
 and the latest overview paper:
+
 ```bibtex
 @article{Schulte:2025mai,
     author = "Schulte, Jan-Frederik and others",
@@ -115,6 +124,7 @@ and the latest overview paper:
 ```
 
 Additionally, if you use specific features developed in later papers, please cite those as well. For example, CNNs:
+
 ```bibtex
 @article{Aarrestad:2021zos,
     author = "Aarrestad, Thea and others",
@@ -142,7 +152,9 @@ Additionally, if you use specific features developed in later papers, please cit
     year = "2022"
 }
 ```
+
 Distributed arithmetic:
+
 ```bibtex
 @misc{Sun:2025,
       title={da4ml: Distributed Arithmetic for Real-time Neural Networks on FPGAs},
@@ -154,7 +166,9 @@ Distributed arithmetic:
       url={https://arxiv.org/abs/2507.04535},
 }
 ```
+
 binary/ternary networks:
+
 ```bibtex
 @article{Loncar:2020hqp,
     author = "Ngadiuba, Jennifer and others",
@@ -172,11 +186,14 @@ binary/ternary networks:
 ```
 
 # Acknowledgments
+
 If you benefited from participating in our community, we ask that you please acknowledge the Fast Machine Learning collaboration, and particular individuals who helped you, in any publications.
 Please use the following text for this acknowledgment:
-  > We acknowledge the Fast Machine Learning collective as an open community of multi-domain experts and collaborators. This community and \<names of individuals\>, in particular, were important for the development of this project.
+
+> We acknowledge the Fast Machine Learning collective as an open community of multi-domain experts and collaborators. This community and \<names of individuals\>, in particular, were important for the development of this project.
 
 # Funding
+
 We gratefully acknowledge previous and current support from the U.S. National Science Foundation (NSF) Harnessing the Data Revolution (HDR) Institute for <a href="https://a3d3.ai">Accelerating AI Algorithms for Data Driven Discovery (A3D3)</a> under Cooperative Agreement No. <a href="https://www.nsf.gov/awardsearch/showAward?AWD_ID=2117997">PHY-2117997</a>, U.S. Department of Energy (DOE) Office of Science, Office of Advanced Scientific Computing Research under the Real‐time Data Reduction Codesign at the Extreme Edge for Science (XDR) Project (<a href="https://science.osti.gov/-/media/grants/pdf/foas/2021/SC_FOA_0002501.pdf">DE-FOA-0002501</a>), DOE Office of Science, Office of High Energy Physics Early Career Research Program (<a href="https://pamspublic.science.energy.gov/WebPAMSExternal/Interface/Common/ViewPublicAbstract.aspx?rv=df0ae4ab-a46e-481a-9acc-3856b6b041e5&rtc=24&PRoleId=10">DE-SC0021187</a>, DE-0000247070), the European Research Council (ERC) under the European Union's Horizon 2020 research and innovation program (Grant No. <a href="https://doi.org/10.3030/772369">772369</a> and <a href="https://doi.org/10.3030/966696">966696</a>), and the Eric & Wendy Schmidt Fund for Strategic Innovation through the CERN Next Generation Triggers project under grant agreement number SIF-2023-004.
 
 <p align="center">

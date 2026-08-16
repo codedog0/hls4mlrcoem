@@ -100,6 +100,23 @@ class FPGABackend(Backend):
             attrs.append(ConfigurableAttribute('reuse_factor', default=1, description=descriptions.reuse_factor))
             self.attribute_map[layer] = attrs
 
+        dense_attrs = self.attribute_map.get(Dense, [])
+        dense_attrs.append(
+            ChoiceAttribute(
+                'mult_strategy',
+                ['standard', 'lpor_k4', 'lpor_k8', 'lsb_zero_k4'],
+                default='standard',
+                description=(
+                    'Multiplier implementation to use: the exact product ("standard"); a '
+                    'Lower-Part-OR (LPOR) approximate multiplier that replaces the bottom k x k '
+                    'partial-product quadrant with a bitwise OR ("lpor_k4"/"lpor_k8" for k=4/8); '
+                    'or a truncated multiplier that ties the bottom 4 bits of both operands to '
+                    'zero before an ordinary exact multiply ("lsb_zero_k4").'
+                ),
+            )
+        )
+        self.attribute_map[Dense] = dense_attrs
+
         # separable is kind of special because it is effectively two layers that will be split
         for layer in (SeparableConv1D, SeparableConv2D):
             attrs = self.attribute_map.get(layer, [])
